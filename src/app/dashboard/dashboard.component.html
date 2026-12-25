@@ -1,0 +1,16 @@
+<h2>Dashboard</h2>
+@if (vm$ | async; as vm) {
+  <div class="tiles">
+    <div class="tile">Income<b>{{ vm.income | currency }}</b></div>
+    <div class="tile">Expenses<b>{{ vm.spent | currency }}</b></div>
+    <div class="tile">Balance<b [ngStyle]="{ color: vm.balance < 0 ? '#d32f2f' : '#2e7d32' }">{{ vm.balance | currency }}</b></div>
+  </div>
+  <h3>Expenses by category</h3>
+  @for (c of vm.cats; track c[0]) {
+    <p>{{ c[0] }}: {{ c[1] | currency }}</p><div class="bar"><div [ngStyle]="{ width: pct(c[1], vm.spent) + '%' }"></div></div>
+  } @empty { <p>No expenses yet</p> }
+  <h3>Goals</h3>
+  @for (g of vm.goals; track g.id) {
+    <p>{{ g.name }}: {{ pct(g.savedAmount, g.targetAmount) }}%</p><div class="bar"><div [ngStyle]="{ width: pct(g.savedAmount, g.targetAmount) + '%' }"></div></div>
+  } @empty { <p>No goals yet</p> }
+}

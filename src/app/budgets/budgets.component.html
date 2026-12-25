@@ -1,0 +1,16 @@
+<h2>Monthly Budgets</h2>
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <input type="month" formControlName="month">
+  <select formControlName="category">@for (c of categories; track c) { <option>{{ c }}</option> }</select>
+  <input type="number" formControlName="limit" placeholder="Limit">
+  <button>Add Budget</button>
+  @if (form.touched && form.invalid) { <p class="error">Fill all fields. Limit must be at least 1.</p> }
+</form>
+@for (b of rows$ | async; track b.id) {
+  <div class="card" style="display:block">
+    <b>{{ b.category }}</b> ({{ b.month }}) - <span [ngClass]="{ over: b.spent > b.limit }">{{ b.spent | currency }}</span> of {{ b.limit | currency }}
+    <button class="del" (click)="remove(b.id)">Delete</button>
+    <div class="bar"><div [class.red]="b.spent > b.limit" [ngStyle]="{ width: b.percent + '%' }"></div></div>
+    @if (b.spent > b.limit) { <small class="over">Over budget!</small> }
+  </div>
+} @empty { <p>No budgets yet</p> }

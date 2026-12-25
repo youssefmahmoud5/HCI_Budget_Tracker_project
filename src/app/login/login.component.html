@@ -1,0 +1,10 @@
+<form class="card stack" [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Login</h2>
+  <input type="email" formControlName="email" placeholder="Email">
+  @if (form.controls.email.touched && form.controls.email.invalid) { <p class="error">Enter a valid email</p> }
+  <input type="password" formControlName="password" placeholder="Password">
+  @if (form.controls.password.touched && form.controls.password.invalid) { <p class="error">Password needs 6+ characters</p> }
+  <button>Login</button>
+  @if (error) { <p class="error">{{ error }}</p> }
+  <a routerLink="/register">Create an account</a>
+</form>

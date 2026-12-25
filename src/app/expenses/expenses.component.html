@@ -1,0 +1,20 @@
+<h2>Expenses</h2>
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <input formControlName="title" placeholder="Title">
+  <input type="number" formControlName="amount" placeholder="Amount">
+  <select formControlName="category">@for (c of categories; track c) { <option>{{ c }}</option> }</select>
+  <input type="date" formControlName="date">
+  <label><input type="checkbox" formControlName="isRecurring"> Recurring</label>
+  <button>{{ editId ? 'Update' : 'Add' }}</button>
+  @if (form.touched && form.invalid) { <p class="error">Fill all fields. Amount must be more than 0.</p> }
+</form>
+<p>Filter: <select (change)="filter = $any($event.target).value"><option value="">All</option>@for (c of categories; track c) { <option>{{ c }}</option> }</select></p>
+<table>
+  <tr><th>Title</th><th>Amount</th><th>Category</th><th>Date</th><th>Recurring</th><th></th></tr>
+  @for (e of expenses$ | async; track e.id) {
+    @if (!filter || e.category === filter) {
+      <tr><td>{{ e.title }}</td><td>{{ e.amount | currency }}</td><td>{{ e.category }}</td><td>{{ e.date | date: 'mediumDate' }}</td><td>{{ e.isRecurring ? 'Yes' : 'No' }}</td>
+        <td><button (click)="edit(e)">Edit</button><button class="del" (click)="remove(e.id)">Delete</button></td></tr>
+    }
+  } @empty { <tr><td colspan="6">No expenses yet</td></tr> }
+</table>

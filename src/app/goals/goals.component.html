@@ -1,0 +1,17 @@
+<h2>Financial Goals</h2>
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <input formControlName="name" placeholder="Goal (e.g. Vacation)">
+  <input type="number" formControlName="targetAmount" placeholder="Target amount">
+  <input type="date" formControlName="deadline">
+  <button>Add Goal</button>
+  @if (form.touched && form.invalid) { <p class="error">Fill all fields. Deadline must be in the future.</p> }
+</form>
+@for (g of goals$ | async; track g.id) {
+  <div class="card" style="display:block" [ngClass]="{ done: g.savedAmount >= g.targetAmount }">
+    <b>{{ g.name }}</b> - {{ g.savedAmount | currency }} / {{ g.targetAmount | currency }} (due {{ g.deadline | date: 'mediumDate' }})
+    <button class="del" (click)="remove(g.id)">Delete</button>
+    <div class="bar"><div [ngStyle]="{ width: percent(g) + '%' }"></div></div>
+    @if (g.savedAmount >= g.targetAmount) { <small>Goal achieved!</small> }
+    @else { <input #amt type="number" placeholder="Add savings" style="margin-top:8px"><button (click)="addSavings(g, +amt.value); amt.value = ''">Add</button> }
+  </div>
+} @empty { <p>No goals yet</p> }

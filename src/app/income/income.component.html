@@ -1,0 +1,15 @@
+<h2>Income</h2>
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <input formControlName="source" placeholder="Source (e.g. Salary)">
+  <input type="number" formControlName="amount" placeholder="Amount">
+  <input type="date" formControlName="date">
+  <button>{{ editId ? 'Update' : 'Add' }}</button>
+  @if (form.touched && form.invalid) { <p class="error">Fill all fields. Amount must be more than 0.</p> }
+</form>
+<table>
+  <tr><th>Source</th><th>Amount</th><th>Date</th><th></th></tr>
+  @for (i of incomes$ | async; track i.id) {
+    <tr><td>{{ i.source }}</td><td>{{ i.amount | currency }}</td><td>{{ i.date | date: 'mediumDate' }}</td>
+      <td><button (click)="edit(i)">Edit</button><button class="del" (click)="remove(i.id)">Delete</button></td></tr>
+  } @empty { <tr><td colspan="4">No income yet</td></tr> }
+</table>
